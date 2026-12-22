@@ -3,3 +3,6 @@ myenv/
 __pycache__/
 .env
 *.pdf
+*.csv
+data/
+*.log

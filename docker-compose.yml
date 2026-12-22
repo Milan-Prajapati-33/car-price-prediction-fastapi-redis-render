@@ -1,0 +1,46 @@
+# Local full stack: FastAPI + Redis + Prometheus + Grafana
+# Start everything with: docker compose up --build
+services:
+  fastapi:
+    # Build from the Dockerfile in this folder
+    build: .
+    container_name: car-price-api
+    ports:
+      - "8000:8000"
+    # Load secrets (API_KEY, JWT_SECRET_KEY, etc.) from your local .env file
+    env_file:
+      - .env
+    environment:
+      # Override REDIS_URL to use the internal Docker service name "redis"
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: car-price-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: car-price-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      # Mount our local scrape config into Prometheus
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - fastapi
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: car-price-grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped

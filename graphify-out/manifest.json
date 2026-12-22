@@ -1,0 +1,68 @@
+{
+  "app/__init__.py": {
+    "mtime": 1797412438.6077492,
+    "seen": 1797829708.795443,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "app/api/__init__.py": {
+    "mtime": 1797412438.6087482,
+    "seen": 1797829708.795443,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "app/cache/__init__.py": {
+    "mtime": 1797412438.6117456,
+    "seen": 1797829708.795443,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "app/core/__init__.py": {
+    "mtime": 1797412438.6097481,
+    "seen": 1797829708.795443,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "app/middleware/__init__.py": {
+    "mtime": 1797412438.6107478,
+    "seen": 1797829708.795443,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "app/services/__init__.py": {
+    "mtime": 1797412438.6107478,
+    "seen": 1797829708.795443,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "app/utils/__init__.py": {
+    "mtime": 1797412438.6127477,
+    "seen": 1797829708.795443,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "training/__init__.py": {
+    "mtime": 1797412438.6067488,
+    "seen": 1797829708.795443,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "training/train_model.py": {
+    "mtime": 1797828440.3587945,
+    "seen": 1797829708.795443,
+    "ast_hash": "b8c01db916aed4de4a87760d171a6ba9",
+    "semantic_hash": "b8c01db916aed4de4a87760d171a6ba9"
+  },
+  "training/train_utils.py": {
+    "mtime": 1797829869.0584104,
+    "seen": 1797830372.9085011,
+    "ast_hash": "9a9989f52ceff4081a46c1234e387a91",
+    "semantic_hash": "9a9989f52ceff4081a46c1234e387a91"
+  },
+  "AGENTS.md": {
+    "mtime": 1797829544.5228617,
+    "seen": 1797829708.795443,
+    "ast_hash": "638c4a612540011d72a70bcbf8dbabb7",
+    "semantic_hash": "638c4a612540011d72a70bcbf8dbabb7"
+  }
+}

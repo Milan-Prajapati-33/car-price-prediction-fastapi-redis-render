@@ -1,0 +1,12 @@
+# Prometheus configuration — tells Prometheus where to scrape FastAPI metrics from.
+global:
+  # Check the /metrics endpoint every 15 seconds
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "car-price-fastapi"
+    # FastAPI exposes Prometheus metrics automatically at /metrics
+    metrics_path: /metrics
+    static_configs:
+      # "fastapi" is the Docker Compose service name listening on port 8000
+      - targets: ["fastapi:8000"]

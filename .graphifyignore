@@ -1,0 +1,14 @@
+# Exclude large datasets, generated artifacts, binaries, venvs, and raw PDFs from graphify
+myenv/
+.venv/
+__pycache__/
+.git/
+.env
+data/
+*.csv
+*.pdf
+*.joblib
+*.log
+app/models/model_meta.json
+notebooks/ml_code.ipynb
+graphify-out/

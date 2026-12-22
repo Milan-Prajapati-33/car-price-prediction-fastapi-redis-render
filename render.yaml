@@ -1,0 +1,29 @@
+# Render Blueprint — free tier (512 MB RAM) deploys FastAPI only.
+# Pair with an external Redis Cloud URL set in the Render dashboard as REDIS_URL.
+services:
+  - type: web
+    name: car-price-prediction-api
+    runtime: docker
+    plan: free
+    # Wake-up check used by Render to verify the server is healthy
+    healthCheckPath: /health
+    envVars:
+      # sync: false means you enter secret values safely in the Render dashboard (never in Git)
+      - key: API_KEY
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: DEMO_USERNAME
+        value: admin
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: JWT_EXPIRE_MINUTES
+        value: "60"
+      - key: MODEL_PATH
+        value: app/models/model.joblib
+      - key: MODEL_META_PATH
+        value: app/models/model_meta.json
