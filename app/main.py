@@ -6,6 +6,7 @@ import secrets
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.openapi.docs import get_redoc_html, get_swagger_ui_html
 from fastapi.openapi.utils import get_openapi
+from fastapi.responses import RedirectResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
 from prometheus_fastapi_instrumentator import Instrumentator
@@ -98,13 +99,10 @@ app.mount("/ui", StaticFiles(directory="app/static", html=True), name="ui")
 Instrumentator().instrument(app).expose(app)
 
 
-@app.get("/", tags=["General"])
-def root() -> dict:
-    """Minimal root endpoint without exposing internal documentation or monitoring URLs."""
-    return {
-        "service": settings.PROJECT_NAME,
-        "status": "running",
-    }
+@app.get("/", include_in_schema=False)
+def root() -> RedirectResponse:
+    """Redirect the bare home URL straight to the AutoWorth web UI at /ui."""
+    return RedirectResponse(url="/ui")
 
 
 @app.get("/health", tags=["General"])
