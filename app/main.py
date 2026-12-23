@@ -100,7 +100,7 @@ app.mount("/ui", StaticFiles(directory="app/static", html=True), name="ui")
 # Instrumentator().instrument(app).expose(app)
 Instrumentator().instrument(app)
 
-@app.get("/metrics")
+@app.get("/metrics",)
 def metrics(creds: HTTPBasicCredentials = Depends(docs_basic_auth)):
     ok_user = secrets.compare_digest(creds.username, settings.DEMO_USERNAME)
     ok_pass = secrets.compare_digest(creds.password, settings.DEMO_PASSWORD)

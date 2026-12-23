@@ -2,12 +2,16 @@
 
 from typing import Literal
 
-from fastapi import APIRouter, Depends
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Depends, Query
+from pydantic import BaseModel, Field, field_validator
 
 from app.cache.redis_cache import get_cached_prediction, make_cache_key, set_cached_prediction
 from app.core.dependencies import require_auth
-from app.services.model_service import predict_car_price
+from app.services.model_service import (
+    get_models_for_manufacturer,
+    predict_car_price,
+    verify_custom_model,
+)
 
 # Group prediction routes under a clean Swagger tag
 router = APIRouter(tags=["Prediction"])
@@ -62,6 +66,15 @@ class CarFeaturesRequest(BaseModel):
     trim_tier: str | None = None
     has_package: int | None = Field(default=None, ge=0, le=1)
 
+    @field_validator("model")
+    @classmethod
+    def strip_model_name(cls, value: str) -> str:
+        """Trim surrounding spaces and reject whitespace-only model names."""
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Model name cannot be empty.")
+        return cleaned
+
 
 class PriceRange(BaseModel):
     """Honest estimated range around the predicted price (Option C)."""
@@ -100,6 +113,22 @@ def _run_prediction(car: CarFeaturesRequest) -> PredictionResponse:
     set_cached_prediction(cache_key, result, ttl_seconds=3600)
 
     return PredictionResponse(**result, cached=False)
+
+
+@router.get("/models/verify")
+def verify_model(
+    manufacturer: AllowedBrand = Query(..., description="Brand from the 30 trained manufacturers"),
+    model: str = Query(..., min_length=1, description="Custom model name to verify"),
+) -> dict:
+    """Verify whether a custom 'Other' model exists in our dataset or the official NHTSA registry."""
+    return verify_custom_model(manufacturer, model)
+
+
+@router.get("/models/{manufacturer}")
+def list_models(manufacturer: AllowedBrand) -> dict:
+    """Return the sorted list of real trained models for the selected manufacturer."""
+    models = get_models_for_manufacturer(manufacturer)
+    return {"manufacturer": manufacturer, "count": len(models), "models": models}
 
 
 @router.post("/predict", response_model=PredictionResponse)
