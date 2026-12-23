@@ -6,3 +6,6 @@ __pycache__/
 *.csv
 data/
 *.log
+
+# Local-only old frontend backup (never upload to GitHub)
+app/static/old_frontend/
