@@ -6,9 +6,10 @@ import secrets
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.openapi.docs import get_redoc_html, get_swagger_ui_html
 from fastapi.openapi.utils import get_openapi
-from fastapi.responses import RedirectResponse
+from fastapi.responses import RedirectResponse, Response
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from prometheus_fastapi_instrumentator import Instrumentator
 
 from app.api.routes_auth import router as auth_router
@@ -96,8 +97,16 @@ app.include_router(predict_router)
 app.mount("/ui", StaticFiles(directory="app/static", html=True), name="ui")
 
 # Expose Prometheus metrics automatically at GET /metrics
-Instrumentator().instrument(app).expose(app)
+# Instrumentator().instrument(app).expose(app)
+Instrumentator().instrument(app)
 
+@app.get("/metrics")
+def metrics(creds: HTTPBasicCredentials = Depends(docs_basic_auth)):
+    ok_user = secrets.compare_digest(creds.username, settings.DEMO_USERNAME)
+    ok_pass = secrets.compare_digest(creds.password, settings.DEMO_PASSWORD)
+    if not (ok_user and ok_pass):
+        raise HTTPException(status_code=401, headers={"WWW-Authenticate": "Basic"})
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 @app.get("/", include_in_schema=False)
 def root() -> RedirectResponse:
